@@ -129,6 +129,7 @@ git() {
   command git "$@"
 }
 
+# Keep Git tab completion working after wrapping git in a function.
 compdef git=git
 
 alias gpp="git pull"
