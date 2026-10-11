@@ -32,6 +32,11 @@
     ],
     "vim.normalModeKeyBindingsNonRecursive": [
         {
+            "before": ["leader"],
+            "commands": ["metaGo.gotoSmart"]
+
+        },
+        {
             "before": ["h", "h"],
             "after": ["^"]
         },
