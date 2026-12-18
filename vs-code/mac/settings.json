@@ -22,7 +22,7 @@
         "<C-x>": true
     },
     "vim.useSystemClipboard": false,
-    "editor.lineNumbers": "relative",
+    "editor.lineNumbers": "on",
     "vim.foldfix": true,
     "vim.normalModeKeyBindings": [
         {
@@ -34,7 +34,6 @@
         {
             "before": ["leader"],
             "commands": ["metaGo.gotoSmart"]
-
         },
         {
             "before": ["h", "h"],
@@ -51,10 +50,6 @@
         {
             "before": ["z", "b"],
             "after": ["c", "i", "w"]
-        },
-        {
-            "before": ["z", ","],
-            "after": ["v", "i", ")"]
         },
         {
             "before": ["z", "."],
@@ -135,6 +130,18 @@
                     "command": "workbench.action.closeAllEditors"
                 }
             ]
+        },
+        {
+            "before": ["z", "r", "l"],
+            "commands": [":set rnu!"]
+        },
+        {
+            "before": [",", "m"],
+            "commands": [
+                {
+                    "command": "workbench.action.gotoSymbol"
+                }
+            ]
         }
     ],
     "vim.insertModeKeyBindings": [
@@ -195,5 +202,10 @@
     "window.autoDetectColorScheme": false,
     "terminal.integrated.customGlyphs": false,
     "terminal.integrated.fontFamily": "MesloLGM Nerd Font",
-    "git.autofetch": true
+    "git.autofetch": true,
+    "intellij.region": "apac",
+    "intellij.dataSharing": "anonymous",
+    "window.nativeTabs": true,
+    "claudeCode.preferredLocation": "panel",
+    "workbench.secondarySideBar.defaultVisibility": "hidden"
 }

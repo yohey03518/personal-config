@@ -164,5 +164,33 @@
     {
         "key": "alt+cmd+down",
         "command": "editor.action.inlineSuggest.acceptNextLine"
+    },
+    {
+        "key": "ctrl+cmd+t",
+        "command": "workbench.action.openRecent"
+    },
+    {
+        "key": "shift+cmd+b",
+        "command": "-workbench.action.tasks.build",
+        "when": "taskCommandsRegistered"
+    },
+    {
+        "key": "f4",
+        "command": "-search.action.focusNextSearchResult",
+        "when": "hasSearchResult || inSearchEditor"
+    },
+    {
+        "key": "f4",
+        "command": "-goToNextReference",
+        "when": "inReferenceSearchEditor || referenceSearchVisible"
+    },
+    {
+        "key": "f4",
+        "command": "-references-view.next",
+        "when": "reference-list.hasResult && references-view.canNavigate"
+    },
+    {
+        "key": "f4",
+        "command": "git.openFile"
     }
 ]
