@@ -3,8 +3,8 @@ export LANG=en_US.UTF-8
 # Generated for envman. Do not edit.
 [ -s "$HOME/.config/envman/load.sh" ] && source "$HOME/.config/envman/load.sh"
 
-# ignore case for completion
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# Exact-case match first, fall back to ignoring case only when nothing matches
+zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}'
 
 # git clone https://github.com/doggy8088/better-rm.git ~/better-rm
 alias rm='~/better-rm/better-rm'
@@ -26,7 +26,8 @@ localdev() {
 ##### Docker & Kubernetes #####
 autoload -Uz compinit
 compinit
-source <(kubectl completion zsh)
+# Homebrew's kubectl ships _kubectl in fpath; generating it again costs ~50ms per shell
+(( $+functions[_kubectl] )) || source <(kubectl completion zsh)
 
 alias d=docker
 alias k=kubecolor
@@ -213,7 +214,6 @@ bindkey '^[[B' down-line-or-beginning-search  # 下箭頭
 
 # 配置補全系統
 zstyle ':completion:*' list-colors ''
-zstyle ':completion:*' matcher-list ''  # 只做前綴匹配
 zstyle ':completion:*:history-words' menu yes
 zstyle ':completion:*:history-words' list yes
 zstyle ':completion:*:history-words' remove-all-dups yes
